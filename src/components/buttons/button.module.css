@@ -1,0 +1,17 @@
+.outlinedButton:not([class~="p-button-danger"]){
+    color: var(--primary-color);
+}
+
+
+.outlinedButton:hover:not([class~="p-button-danger"]){
+    background-color: var(--primary-color);
+    color: var(--surface-a);
+}
+[class~="p-button-danger"]:hover{
+    background-color: var(--red-500);
+    color: var(--surface-a);
+}
+.normalButton{
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}

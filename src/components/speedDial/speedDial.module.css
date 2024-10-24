@@ -1,0 +1,3 @@
+.customSpeedDial > [class~="p-button"]{
+    background-color: var(--primary-color);
+}

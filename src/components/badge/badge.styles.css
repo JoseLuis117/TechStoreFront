@@ -1,0 +1,17 @@
+.badgeContainer{
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+.badgeContainer__number{
+    position: absolute;
+    border-radius: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    top: -12px;
+    right: -10px;
+    width: 17px;
+    height: 17px;
+    text-align: center;
+    font-size: 14px;
+}

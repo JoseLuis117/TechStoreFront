@@ -1,0 +1,3 @@
+.customSelect > [class~="p-focus"]{
+    background-color: var(--focus-ring);
+}

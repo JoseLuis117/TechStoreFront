@@ -1,0 +1,7 @@
+.featureProducts__img{
+    transform: scale(1);
+    transition: transform 0.5s ease;
+}
+.featureProducts:hover >  .featureProducts__img{
+    transform: scale(1.1);
+}
