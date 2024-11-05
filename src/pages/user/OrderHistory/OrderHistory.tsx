@@ -26,7 +26,7 @@ export const OrderHistory = () => {
     const Actions = (order: Order) => {
         const status = order.orderStatus.name
 
-        const disabled = false;/* status === "Processing" || status === "Shipped" ? true: false; */
+        const disabled = status === "Processing" || status === "Shipped" ? true: false;
 
         return <div className="flex gap-2">
             <ButtonCustomPrime icon="pi pi-info-circle" typeButton="NORMAL" tooltip="Watch more info" onClick={() => seeMoreInfo(order)} />

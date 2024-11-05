@@ -25,6 +25,24 @@ const CustomerUser = createSlice({
             state.accessToken = payload;
             saveInSessionStorage(state);
             return state;
+        },
+        clearAccount:(state)=>{
+            state = {
+                accessToken:'',
+                customer:{
+                    created_at:'',
+                    customer_email:'',
+                    delivery_address:'',
+                    first_name:'',
+                    id_customer:0,
+                    last_name:'',
+                    role_id:0,
+                    tel_number:'',
+                    updated_at:'',
+                    username:''
+                }
+            }
+            return state;
         }
     }
 })
@@ -35,5 +53,5 @@ function loadFromSessionStorage(): InitialStateProps {
     let customer: InitialStateProps = JSON.parse(sessionStorage.getItem("user")!) || { customer: {}, accessToken: "" };
     return customer;
 }
-export const { saveLoginState, updateCustomer, updateAccessToken } = CustomerUser.actions
+export const { saveLoginState, updateCustomer, updateAccessToken, clearAccount } = CustomerUser.actions
 export default CustomerUser.reducer

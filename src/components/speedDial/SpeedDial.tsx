@@ -2,7 +2,7 @@ import { useContext } from "react";
 
 import { SpeedDial } from "primereact/speeddial";
 
-import { cartContext } from "../../context/cartContext";
+import { cartContext } from "../../contexts/cartContext";
 import { useToggleDarkMode } from "../layoutHeader/hooks/useToggleDarkmode";
 import styles from './speedDial.module.css';
 

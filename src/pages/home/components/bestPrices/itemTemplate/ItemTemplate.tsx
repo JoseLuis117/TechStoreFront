@@ -1,19 +1,24 @@
 import { Rating } from "primereact/rating";
+import { Tag } from "primereact/tag";
+import { useEffect, useState } from "react";
+
 import { Product } from "../../../../../interfaces/products.interface";
+import { useCart } from "../../../../../hooks/useCart/useCart";
+
+import { ButtonCustomPrime } from "../../../../../components/buttons/ButtonCustomPrime";
+import { getSeverity } from "../../severity/Severity";
 
 import "./itemtemplate.styles.css";
-import { Tag } from "primereact/tag";
-import { getSeverity } from "../../severity/Severity";
-import { ButtonCustomPrime } from "../../../../../components/buttons/ButtonCustomPrime";
-import { useCart } from "../../../../../hooks/useCart/useCart";
-import { useEffect, useState } from "react";
+
 export const ItemTemplate = ({ product }: { product: Product }) => {
-    const [isInCart, setIsInCart] = useState<boolean>(false);
     const { addToCart, productIsInCart, products } = useCart()
+    
+    const [isInCart, setIsInCart] = useState<boolean>(false);
     useEffect(() => {
         const isInCart = productIsInCart({ productId: product.id_product })
         setIsInCart(isInCart);
     }, [products])
+
     return (
         <div className="grid col-12">
             <div className="flex flex-col xl:flex-row xl:items-start p-4 gap-4">

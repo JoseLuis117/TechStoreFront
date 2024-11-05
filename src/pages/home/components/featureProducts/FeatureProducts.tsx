@@ -1,10 +1,10 @@
 import { FeatureProductsItem } from './featureProductsItem/FeatureProductsItem';
 
-import './featureProducts.styles.css';
 import { useOnScreen } from '../../../../hooks/useAnimationObserver/AnimationObserver';
 import { Product } from '../../../../interfaces/products.interface';
 import { ButtonCustomPrime } from '../../../../components/buttons/ButtonCustomPrime';
-import { useEffect } from 'react';
+
+import './featureProducts.styles.css';
 export const FeatureProducts = ({ Products }: { Products: Product[] }) => {
     const [ref, isVisible] = useOnScreen<HTMLDivElement>({ threshold: 0.5 });
 

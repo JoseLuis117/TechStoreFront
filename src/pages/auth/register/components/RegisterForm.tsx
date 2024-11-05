@@ -26,6 +26,7 @@ export const RegisterForm = () => {
 
     const onSubmit: SubmitHandler<RegisterInputs> = async (data) => {
         const { email, password, first_name, last_name } = data;
+        console.log(data);
         registerUser({ first_name, last_name, password, email });
     }
 

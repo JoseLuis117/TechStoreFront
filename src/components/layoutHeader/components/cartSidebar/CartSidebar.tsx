@@ -1,6 +1,6 @@
 import { Sidebar } from 'primereact/sidebar'
 import { useContext } from 'react'
-import { cartContext } from '../../../../context/cartContext'
+import { cartContext } from '../../../../contexts/cartContext'
 import { ButtonCustomPrime } from '../../../buttons/ButtonCustomPrime';
 import { Rating } from 'primereact/rating';
 import { useCart } from '../../../../hooks/useCart/useCart';

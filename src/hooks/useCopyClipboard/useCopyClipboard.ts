@@ -1,6 +1,6 @@
 import { DataTableDataSelectableEvent, DataTableSelectionSingleChangeEvent, DataTableValueArray } from "primereact/datatable";
 import { useContext, useState } from "react";
-import { toastContext } from "../../context/toastContext";
+import { toastContext } from "../../contexts/toastContext";
 
 export function useCopyClipboard(){
     const [selectedCell, setSelectedCell] = useState<DataTableValueArray>([]);
@@ -8,7 +8,6 @@ export function useCopyClipboard(){
 
     const selectedField = (e: DataTableSelectionSingleChangeEvent<DataTableValueArray>) => {
         const copyElement = e.value;
-        setSelectedCell((prev) => [copyElement]);
         toastBottomRight.current!.show({ severity: 'info', summary: 'Copied in to clipboard', life: 1500 });
         navigator.clipboard.writeText(copyElement.value);
     }

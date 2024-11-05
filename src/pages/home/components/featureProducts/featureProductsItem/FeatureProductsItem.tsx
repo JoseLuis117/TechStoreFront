@@ -1,9 +1,6 @@
-import { useEffect } from 'react';
 import { Product } from '../../../../../interfaces/products.interface';
-import { FeatureProductsItemProps } from '../../../interfaces/FeatureProducts.interface'
 
 export const FeatureProductsItem = ({ product }: { product: Product }) => {
-    /* const { id, category, image, name } = product; */
     const { id_product, prod_category ,prod_url_images, prod_name } = product;
 
     return (

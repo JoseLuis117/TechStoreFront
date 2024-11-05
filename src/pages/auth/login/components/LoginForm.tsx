@@ -29,9 +29,9 @@ export const LoginForm = () => {
         },
     })
 
-    const onSubmit: SubmitHandler<Inputs> = async({email, password}) => {
-        const loginSuccess = await loginUser({email, password});
-        if(loginSuccess){
+    const onSubmit: SubmitHandler<Inputs> = async ({ email, password }) => {
+        const loginSuccess = await loginUser({ email, password });
+        if (loginSuccess) {
             navigate("/user");
         }
     }
@@ -86,6 +86,9 @@ export const LoginForm = () => {
             <Button label="Sign Up" className="max-w-[300px] w-full rounded-2xl" />
             <Link to={'/auth/register'}>
                 You still don't have an account?
+            </Link>            
+            <Link to={'/auth/loginDriver'}>
+                Do you work with us?
             </Link>
         </form>
     )

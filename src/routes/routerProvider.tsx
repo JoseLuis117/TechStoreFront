@@ -1,8 +1,6 @@
 import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 import LayoutHeader from '../components/layoutHeader/LayoutHeader'
 import { Home } from '../pages/home/Home'
-import { useContext, useEffect } from 'react'
-import { PrimeReactContext } from 'primereact/api'
 import { Categories } from '../pages/categories/Categories,'
 import { Error404Page } from '../pages/Error404Page/Error404Page'
 import { User } from '../pages/user/User'
@@ -16,6 +14,11 @@ import { UserSettings } from '../pages/user/UserSettings/UserSettings'
 import { OrderHistory } from '../pages/user/OrderHistory/OrderHistory'
 import DeliveryDrivers from '../pages/user/DeliveryDrivers/DeliveryDrivers'
 import { OrdersPage } from '../pages/user/Orders/OrdersPage'
+import { DeliveryDriverLogin } from '../pages/auth/DeliveryDriverLogin/DeliveryDriverLogin'
+import { DeliveryDriverPage } from '../pages/deliveryDriver/DeliveryDriver'
+import { EditDriver } from '../pages/deliveryDriver/editDriver/EditDriver'
+import { OrdersDriversPage } from '../pages/deliveryDriver/orders/OrdersDriversPage'
+import { DriverSettings } from '../pages/deliveryDriver/settings/Settings'
 const routes = createBrowserRouter([
     {
         path: '',
@@ -47,6 +50,11 @@ const routes = createBrowserRouter([
             {
                 path: 'login/:token/:url',
                 element: <Login />
+            },
+            {
+                //http://localhost:5173/auth/login/delivery-driver
+                path: "loginDriver/:token?/:url?",
+                element: <DeliveryDriverLogin />
             },
             {
                 path: '*',
@@ -84,17 +92,31 @@ const routes = createBrowserRouter([
                 element: <OrdersPage />
             }
         ]
+    },
+    {
+        path: 'delivery-driver/*',
+        element: <DeliveryDriverPage />,
+        children: [
+            {
+                index: true,
+                element: <EditDriver />
+            },
+            {
+                path: "orders",
+                element: <OrdersDriversPage />
+            },
+            {
+                path: "settings",
+                element: <DriverSettings/>
+            },
+            {
+                path: "*",
+                element: <EditDriver />
+            }
+        ]
     }
 ])
 export const RouterProviderComponent = () => {
-    /* const { changeTheme } = useContext(PrimeReactContext);
-    useEffect(()=>{
-        if (changeTheme) {
-            changeTheme('lara-light-blue', 'bootstrap4-light-purple', 'theme-link', () => {
-                console.log("change")
-            })
-        }
-    },[]) */
     return (
         <RouterProvider router={routes} />
     )

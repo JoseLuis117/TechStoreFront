@@ -11,6 +11,8 @@ import { useCopyClipboard } from '../../../hooks/useCopyClipboard/useCopyClipboa
 import { ButtonCustomPrime } from '../../../components/buttons/ButtonCustomPrime';
 import { NewDeliveryDriverForm } from './components/NewDeliveryDriverForm';
 import { DriverStatusTemplate } from './components/DriverStatusTemplate';
+import { DeliveryDrivers as DeliveryDriversInterface } from '../../../interfaces/deliveryDrivers.interface';
+import { UpdateDriverStatusForm } from './components/UpdateDriverStatusForm';
 
 
 
@@ -18,21 +20,31 @@ export default function DeliveryDrivers() {
     useUser();
     const [newDeliveryDriver, setNewDeliveryDriver] = useState<boolean>(false);
     const [visible, setVisible] = useState<boolean>(false);
-    const { drivers, loading } = useDeliveryDrivers({ newDeliveryDriver });
+    const [modalStatus, setModalStatus] = useState<boolean>(false);
+    const [driver, setDriver] = useState<DeliveryDriversInterface>();
+    const { drivers, loading, updateDriver, deleteDeliveryDriver } = useDeliveryDrivers({ newDeliveryDriver });
+    
     const { selectedCell, selectedField, isCellSelectable } = useCopyClipboard();
-
-    const Actions = (/* order: Order */) => {
+    const Actions = (driver: DeliveryDriversInterface) => {
         return <div className="flex gap-2">
-            <ButtonCustomPrime icon="pi pi-pen-to-square" typeButton="NORMAL" tooltip="Edit Driver" /* onClick={() => seeMoreInfo(order)} */ />
-            <ButtonCustomPrime icon="pi pi-trash" typeButton="OUTLINED" severity="danger" tooltip="Delete Driver" />
+            <ButtonCustomPrime icon="pi pi-pen-to-square" typeButton="NORMAL" tooltip="Change status" onClick={() => seeMoreInfo(driver)} />
+            <ButtonCustomPrime icon="pi pi-trash" typeButton="OUTLINED" severity="danger" tooltip="Delete Driver" onClick={()=>deleteDeliveryDriver({id_driver:driver.id_driver})}/>
         </div>
     }
-
+    const seeMoreInfo = (driver: DeliveryDriversInterface) => {
+        setDriver(driver);
+        setModalStatus(true);
+    }
 
     return (
         <div className="p-12">
             <Dialog headerClassName='hidden' visible={visible} breakpoints={{ '960px': '75vw', '641px': '90vw' }} style={{ maxWidth: '800px', width: '100%' }} onHide={() => { if (!visible) return; setVisible(false); }}>
                 <NewDeliveryDriverForm closeModal={() => setVisible(!visible)} newDeliveryDriver={() => setNewDeliveryDriver(!newDeliveryDriver)} />
+            </Dialog>
+            <Dialog headerClassName='hidden' visible={modalStatus} breakpoints={{ '960px': '75vw', '641px': '90vw' }} style={{ maxWidth: '800px', width: '100%' }} onHide={() => { if (!visible) return; setVisible(false); }}>
+                {driver &&
+                    <UpdateDriverStatusForm driver={driver} closeModal={()=>setModalStatus(false)} updateDriver={updateDriver}/>
+                }
             </Dialog>
             <div className='mb-8 flex justify-between'>
                 <h2 className=''>Delivery Drivers</h2>

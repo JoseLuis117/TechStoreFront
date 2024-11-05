@@ -1,0 +1,9 @@
+.customBreadCrumbStyles > [class~='p-breadcrumb-list'] > [class~='p-menuitem'] > [class~='p-menuitem-link'] > [class~='p-menuitem-text']{
+    color: var(--text-color);
+}
+.customBreadCrumbStyles > [class~='p-breadcrumb-list'] > [class~='p-menuitem'] > [class~='p-menuitem-link'] > [class~='p-menuitem-icon']{
+    color: var(--text-color);
+}
+.customBreadCrumbStyles{
+    background-color: var(--surface-b);
+}

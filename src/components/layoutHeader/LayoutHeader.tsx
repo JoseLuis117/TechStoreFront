@@ -5,7 +5,7 @@ import { useToggleDarkMode } from "./hooks/useToggleDarkmode";
 import { useShowSpeedDial } from "./hooks/useShowSpeedDial";
 import { Header } from "./components/header/Header";
 import { useState } from "react";
-import { cartContext } from "../../context/cartContext";
+import { cartContext } from "../../contexts/cartContext";
 import { CartSidebar } from "./components/cartSidebar/CartSidebar";
 
 export default function LayoutHeader() {

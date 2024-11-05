@@ -2,11 +2,13 @@ import { configureStore } from '@reduxjs/toolkit'
 import darkmodeReduce from './slices/darkmodeSlice'
 import cartReducer from './slices/cartSlice'
 import customerReducer from './slices/customerSlice';
+import driverReducer from './slices/driverSlice';
 export const store = configureStore({
     reducer: {
-        isDarkMode:darkmodeReduce,
-        cartReducer:cartReducer,
-        userReducer: customerReducer
+        isDarkMode: darkmodeReduce,
+        cartReducer: cartReducer,
+        userReducer: customerReducer,
+        driverReducer: driverReducer
     },
 })
 

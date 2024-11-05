@@ -3,7 +3,7 @@ import { Carousel } from "primereact/carousel";
 import { LatestProductTemplate } from "./latestProductTemplate/LatestProductTemplate";
 
 
-import { responsiveOptions } from "../../interfaces/CarruselResponsiveOptions";
+import { responsiveOptions } from "../../mock/CarruselResponsiveOptions";
 import { useOnScreen } from "../../../../hooks/useAnimationObserver/AnimationObserver";
 import { Product } from "../../../../interfaces/products.interface";
 

@@ -22,6 +22,7 @@ export function useVerifyUser() {
     const token = searchParams.get('token');
     useEffect(() => {
         const endpointParam = searchParams.get('url');
+        
         let endpoint: string = '';
         if (endpointParam) {
             endpoint = decodeURIComponent(endpointParam);

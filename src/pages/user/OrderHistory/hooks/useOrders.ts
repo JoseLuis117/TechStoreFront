@@ -6,7 +6,7 @@ import { getOrdersByCustomerId } from "../services/getOrdersByCustomerId";
 import { updateAccessToken } from "../../../../redux/slices/customerSlice";
 import { confirmDialog } from "primereact/confirmdialog";
 import { deleteOrderByOrderId } from "../services/deleteOrderByOrderId";
-import { toastContext } from "../../../../context/toastContext";
+import { toastContext } from "../../../../contexts/toastContext";
 
 export function useOrders() {
     const { accessToken: token } = useSelector((state: RootState) => state.userReducer);
@@ -38,6 +38,7 @@ export function useOrders() {
             toastBottomRight.current!.show({ severity: status === 200 ? 'success' : 'error', summary: message, life: 1500 });
             setUpdateOrders(true);
         } else {
+            dispatch(updateAccessToken(accessToken))
             toastBottomRight.current!.show({ severity: 'error', summary: 'Error, try again', life: 1500 });
         }
     }

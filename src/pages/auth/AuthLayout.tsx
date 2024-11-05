@@ -2,18 +2,22 @@ import { Link, Outlet, useNavigate } from "react-router-dom"
 import { BsArrowLeftCircle } from "react-icons/bs";
 import { useUser } from "../../hooks/useUser/useUser";
 import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 export const AuthLayout = () => {
-    const {  accessToken } = useUser();
+    const { accessToken } = useUser();
+    const { accessToken: token } = useSelector((state: RootState) => state.driverReducer);
     const navigate = useNavigate();
-    useEffect(()=>{
-        console.log(accessToken);
-        if(accessToken){
+    useEffect(() => {
+        if (accessToken) {
             navigate("/user")
+        } else if(token){
+            navigate("/delivery-driver")
         }else{
             navigate("/auth/login")
         }
-    },[])
+    }, [])
     return (
         <main
             className="min-h-screen px-4 flex justify-center items-center 

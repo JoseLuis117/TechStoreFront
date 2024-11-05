@@ -8,7 +8,7 @@ import { MdOutlineDarkMode, MdOutlineShoppingCart } from 'react-icons/md'
 import { SlEarphonesAlt } from 'react-icons/sl'
 
 import { Badge } from '../../../badge/Badge'
-import { cartContext } from '../../../../context/cartContext'
+import { cartContext } from '../../../../contexts/cartContext'
 import { RootState } from '../../../../redux/store'
 import { ServiceIcons } from '../serviceIcons/ServiceIcons'
 import { useSelector } from 'react-redux'
